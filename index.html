@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Research Project</title>
+    <style>
+        /* IT 3203 Project CSS - Dawson Chanlyvong */
+        
+        /* Element selectors */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+            line-height: 1.5;
+        }
+        
+        h1 {
+            color: #2c5aa0;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2c5aa0;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        
+        h3 {
+            color: #444;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ccc;
+        }
+        
+        td {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+        
+        /* Class selectors */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border: 1px solid #ccc;
+        }
+        
+        .nav-menu {
+            background-color: #333;
+            padding: 10px;
+            margin: -30px -30px 20px -30px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+        
+        /* Hover effect on navigation links */
+        .nav-menu a:hover {
+            background-color: #555;
+            text-decoration: underline;
+        }
+        
+        .abstract-box {
+            background-color: #e8f0ff;
+            padding: 15px;
+            border: 2px solid #2c5aa0;
+            margin: 20px 0;
+        }
+        
+        .key-terms {
+            background-color: #fff9e6;
+            padding: 15px;
+            border: 1px solid #ffcc00;
+            margin: 20px 0;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .reference-box {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #2c5aa0;
+        }
+        
+        .timeline-box {
+            background-color: #f5f5f5;
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        /* ID selector */
+        #footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 30px -30px -30px -30px;
+        }
+        
+        #footer a {
+            color: #6699ff;
+        }
+        
+        /* Grid layout */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .toc-card {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border: 2px solid #ddd;
+        }
+        
+        .toc-card:hover {
+            background-color: #e8f0ff;
+            border-color: #2c5aa0;
+        }
+        
+        /* Flexbox for lists */
+        .bullet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .bullet-list li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-left: 3px solid #2c5aa0;
+        }
+        
+        /* Quiz styles */
+        .quiz-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 2px solid #2c5aa0;
+            margin: 20px 0;
+        }
+        
+        .question-box {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .question-box h3 {
+            margin-top: 0;
+            color: #2c5aa0;
+        }
+        
+        .quiz-input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        
+        .quiz-button {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .quiz-button:hover {
+            background-color: #1e3f70;
+        }
+        
+        .reset-button {
+            background-color: #666;
+        }
+        
+        .reset-button:hover {
+            background-color: #444;
+        }
+        
+        .results-box {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border: 3px solid #2c5aa0;
+            display: none;
+        }
+        
+        .results-box.show {
+            display: block;
+        }
+        
+        .pass {
+            color: #008000;
+            font-weight: bold;
+        }
+        
+        .fail {
+            color: #cc0000;
+            font-weight: bold;
+        }
+        
+        .correct {
+            color: #008000;
+        }
+        
+        .incorrect {
+            color: #cc0000;
+        }
+        
+        .answer-result {
+            background-color: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        /* Some margins and paddings */
+        p {
+            margin: 15px 0;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        /* Responsive for mobile */
+        @media (max-width: 600px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu a {
+                display: block;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation menu -->
+        <div class="nav-menu">
+            <a href="#" onclick="showPage('home'); return false;">Home</a>
+            <a href="#" onclick="showPage('early'); return false;">Early HTTP</a>
+            <a href="#" onclick="showPage('modern'); return false;">Modern HTTP</a>
+            <a href="#" onclick="showPage('concepts'); return false;">Concepts</a>
+            <a href="#" onclick="showPage('quiz'); return false;">Quiz</a>
+            <a href="#" onclick="showPage('references'); return false;">References</a>
+            <a href="#" onclick="showPage('about'); return false;">About</a>
+        </div>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="content-section active">
+            <h1>The Evolution of HTTP</h1>
+            <p style="text-align: center;"><i>From a Simple Protocol to the Foundation of the Modern Web</i></p>
+            <p style="text-align: center;">By Dawson Chanlyvong</p>
+            
+            <div class="abstract-box">
+                <h2>Abstract</h2>
+                <p>The Hypertext Transfer Protocol (HTTP) is one of the most crucial inventions that built the modern World Wide Web. HTTP has become the common language between clients and servers that have certainly evolved far beyond its original purpose to become the protocol of choice not just for browsers, but for virtually every Internet-connected software application. What started off as a simple protocol for transferring hypertext documents has transformed into a complex communication framework that powers everything from static websites to multi-faceted web applications, APIs, and modern distributed systems.</p>
+            </div>
+            
+            <div class="key-terms">
+                <h2>Key Terms</h2>
+                <p><strong>HTTP/0.9</strong> | <strong>HTTP/1.1</strong> | <strong>HTTP/2</strong> | <strong>HTTP/3</strong> | <strong>QUIC</strong> | <strong>TLS/HTTPS</strong> | <strong>Multiplexing</strong> | <strong>TCP/IP</strong></p>
+            </div>
+            
+            <h2>Table of Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-card">
+                    <h3>Early HTTP Development</h3>
+                    <p>Learn about HTTP/0.9, HTTP/1.0, and HTTP/1.1</p>
+                    <p><a href="#" onclick="showPage('early'); return false;">Read more →</a></p>
+                </div>
+                <div class="toc-card">
+                    <h3>Modern HTTP (2 & 3)</h3>
+                    <p>HTTP/2 multiplexing and HTTP/3 QUIC protocol</p>
+                    <p><a href="#" onclick="showPage('modern'); return false;">Read more →</a></p>
+                </div>
+                <div class="toc-card">
+                    <h3>Key Concepts</h3>
+                    <p>Important technical concepts explained</p>
+                    <p><a href="#" onclick="showPage('concepts'); return false;">Read more →</a></p>
+                </div>
+                <div class="toc-card">
+                    <h3>Take the Quiz!</h3>
+                    <p>Test your HTTP knowledge</p>
+                    <p><a href="#" onclick="showPage('quiz'); return false;">Start Quiz →</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EARLY HTTP PAGE -->
+        <div id="early" class="content-section">
+            <h1>The Birth and Early Evolution of HTTP</h1>
+            
+            <h2>Origins at CERN</h2>
+            <p>HTTP began from the work of Tim Berners-Lee at CERN in the late 1980s and early 1990s. His efforts stemmed from the need for information to be shared between scientists in universities and institutions around the world. In 1989, while working at the European Particle Physics Lab in Geneva, Switzerland, Berners-Lee proposed a global hypertext project, to be known as the World Wide Web.</p>
+            
+            <p>He based much of his work on his earlier system called "Enquire," which he developed in 1980 with a similar goal of making it easier to share information.</p>
+            
+            <h2>HTTP/0.9 - The First Version</h2>
+            <p>The first version, HTTP/0.9, was revolutionary in its simplicity. It supported only GET requests and could transfer only HTML documents, with the entire request consisting of a single ASCII character string terminated by a carriage return.</p>
+            
+            <ul>
+                <li>Only supported GET requests</li>
+                <li>Could only transfer HTML documents</li>
+                <li>No headers at all</li>
+                <li>Very simple request/response format</li>
+            </ul>
+            
+            <h2>HTTP/1.0 (1996)</h2>
+            <p>HTTP/1.0, published as RFC 1945 in 1996, marked the protocol's first major evolution. This version transformed HTTP from just a simple document retrieval system into a much wider communication protocol.</p>
+            
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>HTTP/0.9</th>
+                    <th>HTTP/1.0</th>
+                </tr>
+                <tr>
+                    <td>HTTP Methods</td>
+                    <td>GET only</td>
+                    <td>GET, POST, HEAD, PUT, DELETE</td>
+                </tr>
+                <tr>
+                    <td>Headers</td>
+                    <td>None</td>
+                    <td>Yes - request and response headers</td>
+                </tr>
+                <tr>
+                    <td>Content Types</td>
+                    <td>HTML only</td>
+                    <td>Multiple types (images, videos, etc.)</td>
+                </tr>
+                <tr>
+                    <td>Status Codes</td>
+                    <td>None</td>
+                    <td>200, 404, 500, etc.</td>
+                </tr>
+            </table>
+            
+            <h2>HTTP/1.1 (1999)</h2>
+            <p>The Internet Engineering Task Force (IETF) took on responsibility for HTTP standardization in the mid-1990s. HTTP/1.1 was published as RFC 2068 in 1997 and later revised as RFC 2616 in 1999. This version was used for nearly two decades!</p>
+            
+            <h3>Important Features of HTTP/1.1:</h3>
+            <ul>
+                <li><strong>Persistent Connections</strong> - Multiple requests over a single TCP connection instead of opening a new connection for each request</li>
+                <li><strong>Chunked Transfer Encoding</strong> - Servers could start sending responses before knowing the total content length</li>
+                <li><strong>Host Header</strong> - Made virtual hosting possible (multiple websites on one IP address)</li>
+                <li><strong>Pipeline Requests</strong> - Could send multiple requests without waiting for each response</li>
+            </ul>
+            
+            <h2>Timeline</h2>
+            <div class="timeline-box">
+                <strong>1989</strong> - Tim Berners-Lee proposes World Wide Web at CERN
+            </div>
+            <div class="timeline-box">
+                <strong>1991</strong> - HTTP/0.9 released (first version)
+            </div>
+            <div class="timeline-box">
+                <strong>1994</strong> - W3C founded by Tim Berners-Lee
+            </div>
+            <div class="timeline-box">
+                <strong>1996</strong> - HTTP/1.0 published
+            </div>
+            <div class="timeline-box">
+                <strong>1999</strong> - HTTP/1.1 published
+            </div>
+        </div>
+
+        <!-- MODERN HTTP PAGE -->
+        <div id="modern" class="content-section">
+            <h1>Modern HTTP: HTTP/2 and HTTP/3</h1>
+            
+            <h2>Problems with HTTP/1.1</h2>
+            <p>As web applications became more sophisticated, HTTP/1.1 started showing its limitations. The main problem was "head-of-line blocking" where a slow request could delay all the other requests on the same connection.</p>
+            
+            <p>Also, security became more important. HTTPS (HTTP with TLS encryption) was developed to protect web communications. After Edward Snowden's 2013 revelations about surveillance, encrypted communication became the standard.</p>
+            
+            <h2>HTTP/2 (2015)</h2>
+            <p>HTTP/2, published in 2015, was a big change. It was based on Google's SPDY protocol and moved from plain text to a binary protocol.</p>
+            
+            <h3>Main Features:</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>What it does</th>
+                </tr>
+                <tr>
+                    <td>Multiplexing</td>
+                    <td>Multiple requests and responses on one connection at the same time</td>
+                </tr>
+                <tr>
+                    <td>Binary Protocol</td>
+                    <td>Uses binary instead of text - faster but harder to read</td>
+                </tr>
+                <tr>
+                    <td>Header Compression</td>
+                    <td>HPACK compression makes headers smaller</td>
+                </tr>
+                <tr>
+                    <td>Server Push</td>
+                    <td>Server can send resources before client asks for them</td>
+                </tr>
+                <tr>
+                    <td>Encryption</td>
+                    <td>Browsers require HTTPS for HTTP/2</td>
+                </tr>
+            </table>
+            
+            <h2>HTTP/3 (2021)</h2>
+            <p>HTTP/3 is the newest version, standardized in 2021. The biggest change is that it uses QUIC (Quick UDP Internet Connections) instead of TCP.</p>
+            
+            <h3>Why QUIC?</h3>
+            <p>Even though HTTP/2 fixed head-of-line blocking at the application layer, TCP still had the problem at the transport layer. When packets were lost, TCP would delay everything. QUIC uses UDP instead of TCP which allows better handling of packet loss.</p>
+            
+            <h3>HTTP/3 Features:</h3>
+            <ul>
+                <li><strong>Built on UDP</strong> instead of TCP</li>
+                <li><strong>Connection Migration</strong> - connections can survive network changes (like switching from WiFi to cellular)</li>
+                <li><strong>Better Performance</strong> - especially on unreliable networks</li>
+                <li><strong>QPACK Compression</strong> - improved version of HPACK for QUIC</li>
+                <li><strong>Built-in Encryption</strong> - TLS 1.3 is part of QUIC</li>
+            </ul>
+            
+            <h2>Current Usage</h2>
+            <p>Today, all three versions are still in use:</p>
+            <ul>
+                <li><strong>HTTP/1.1</strong> - Still used in many legacy systems</li>
+                <li><strong>HTTP/2</strong> - Most major websites use this</li>
+                <li><strong>HTTP/3</strong> - Rapidly growing, supported by most modern browsers</li>
+            </ul>
+            
+            <p>HTTP is now used for much more than just web pages - it's used for REST APIs, microservices, IoT devices, mobile apps, and more!</p>
+        </div>
+
+        <!-- KEY CONCEPTS PAGE -->
+        <div id="concepts" class="content-section">
+            <h1>Key Concepts</h1>
+            
+            <h2>1. Head-of-Line Blocking</h2>
+            <p><strong>What it is:</strong> A performance problem where a slow request blocks all the requests behind it, even though they could be handled independently.</p>
+            <p><strong>The Problem:</strong> In HTTP/1.1, if one request is slow, everything else has to wait. This is why browsers open multiple connections (usually 6 per domain).</p>
+            <p><strong>Solutions:</strong> HTTP/2 fixed this at the application layer with multiplexing. HTTP/3 fixes it at the transport layer by using QUIC instead of TCP.</p>
+            
+            <h2>2. Persistent Connections</h2>
+            <p><strong>What it is:</strong> Keeping a TCP connection open to send multiple requests instead of opening a new connection each time.</p>
+            <p><strong>Why it matters:</strong> HTTP/1.0 opened a new connection for EVERY request which was really slow. HTTP/1.1 introduced keep-alive connections by default.</p>
+            <p><strong>Benefits:</strong> Less latency, less CPU usage, better network performance.</p>
+            
+            <h2>3. Multiplexing</h2>
+            <p><strong>What it is:</strong> Sending multiple requests and receiving multiple responses at the same time over one connection, with messages mixed together.</p>
+            <p><strong>How HTTP/2 does it:</strong> Uses binary framing to break messages into frames that can be interleaved without blocking each other.</p>
+            <p><strong>Impact:</strong> No more need for multiple connections per domain. Much faster page loads.</p>
+            
+            <h2>4. Binary vs Text Protocol</h2>
+            <p><strong>Text Protocol (HTTP/1.x):</strong> Uses human-readable ASCII text. Easy to debug with tools like telnet, but less efficient.</p>
+            <p><strong>Binary Protocol (HTTP/2+):</strong> Uses binary framing. More compact and faster to parse, but you need special tools to read it.</p>
+            
+            <h2>5. QUIC Protocol</h2>
+            <p><strong>What it is:</strong> Quick UDP Internet Connections - a new transport protocol that uses UDP instead of TCP.</p>
+            <p><strong>Why UDP?</strong> TCP's reliability features cause head-of-line blocking at the transport layer. UDP lets QUIC implement its own custom handling.</p>
+            <p><strong>Features:</strong> Connection migration, faster connection setup, better loss recovery, built-in encryption.</p>
+            
+            <h2>6. TLS and HTTPS</h2>
+            <p><strong>What it is:</strong> Transport Layer Security - encryption for HTTP communications, creating HTTPS.</p>
+            <p><strong>History:</strong> Evolved from SSL (Secure Sockets Layer) created by Netscape in 1994.</p>
+            <p><strong>Today:</strong> HTTPS is now the standard. HTTP/2 requires it in browsers, and HTTP/3 has encryption built into QUIC.</p>
+            
+            <h2>7. Header Compression</h2>
+            <p><strong>The Problem:</strong> HTTP headers can be large and are repeated on every request/response, wasting bandwidth.</p>
+            <p><strong>HPACK (HTTP/2):</strong> Compression that uses tables to reference previously seen headers instead of sending them again.</p>
+            <p><strong>QPACK (HTTP/3):</strong> Modified version designed for QUIC that allows out-of-order delivery.</p>
+        </div>
+
+        <!-- QUIZ PAGE -->
+        <div id="quiz" class="content-section">
+            <h1>HTTP Knowledge Quiz</h1>
+            <p>Test your understanding of HTTP evolution! Answer all questions and submit to see your score.</p>
+            
+            <form id="quizForm" class="quiz-form">
+                <!-- Question 1: Fill in the blank -->
+                <div class="question-box">
+                    <h3>Question 1: Fill in the Blank (10 points)</h3>
+                    <p>The first version of HTTP was HTTP/0.9, which only supported the <input type="text" id="q1" name="q1" class="quiz-input" placeholder="Enter HTTP method name" style="width: 200px;"> request method.</p>
+                </div>
+                
+                <!-- Question 2: Multiple choice -->
+                <div class="question-box">
+                    <h3>Question 2: Multiple Choice (10 points)</h3>
+                    <p>Who created the World Wide Web and HTTP protocol at CERN?</p>
+                    <label><input type="radio" name="q2" value="a"> A) Bill Gates</label><br>
+                    <label><input type="radio" name="q2" value="b"> B) Tim Berners-Lee</label><br>
+                    <label><input type="radio" name="q2" value="c"> C) Steve Jobs</label><br>
+                    <label><input type="radio" name="q2" value="d"> D) Larry Page</label>
+                </div>
+                
+                <!-- Question 3: Multiple choice -->
+                <div class="question-box">
+                    <h3>Question 3: Multiple Choice (10 points)</h3>
+                    <p>What is the main problem that HTTP/2's multiplexing feature solves?</p>
+                    <label><input type="radio" name="q3" value="a"> A) Security vulnerabilities</label><br>
+                    <label><input type="radio" name="q3" value="b"> B) Head-of-line blocking</label><br>
+                    <label><input type="radio" name="q3" value="c"> C) File size limitations</label><br>
+                    <label><input type="radio" name="q3" value="d"> D) Browser compatibility</label>
+                </div>
+                
+                <!-- Question 4: Multiple choice -->
+                <div class="question-box">
+                    <h3>Question 4: Multiple Choice (10 points)</h3>
+                    <p>What transport protocol does HTTP/3 use instead of TCP?</p>
+                    <label><input type="radio" name="q4" value="a"> A) FTP</label><br>
+                    <label><input type="radio" name="q4" value="b"> B) SMTP</label><br>
+                    <label><input type="radio" name="q4" value="c"> C) QUIC (based on UDP)</label><br>
+                    <label><input type="radio" name="q4" value="d"> D) SSH</label>
+                </div>
+                
+                <!-- Question 5: Multi-selection -->
+                <div class="question-box">
+                    <h3>Question 5: Multiple Selection (10 points)</h3>
+                    <p>Which of the following are features of HTTP/2? (Select all that apply)</p>
+                    <label><input type="checkbox" name="q5" value="a"> A) Binary protocol</label><br>
+                    <label><input type="checkbox" name="q5" value="b"> B) Header compression (HPACK)</label><br>
+                    <label><input type="checkbox" name="q5" value="c"> C) Built on UDP</label><br>
+                    <label><input type="checkbox" name="q5" value="d"> D) Server push</label><br>
+                    <label><input type="checkbox" name="q5" value="e"> E) Only supports GET requests</label>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="button" class="quiz-button" onclick="gradeQuiz()">Submit Quiz</button>
+                    <button type="button" class="quiz-button reset-button" onclick="resetQuiz()">Reset Quiz</button>
+                </div>
+            </form>
+            
+            <!-- Results display -->
+            <div id="results" class="results-box">
+                <h2>Quiz Results</h2>
+                <div id="overallResult"></div>
+                <div id="totalScore"></div>
+                <div id="detailedResults"></div>
+            </div>
+        </div>
+
+        <!-- REFERENCES PAGE -->
+        <div id="references" class="content-section">
+            <h1>References</h1>
+            
+            <h2>Main Sources</h2>
+            
+            <div class="reference-box">
+                Bergström, A. (2023, December 7). The history of HTTP in under 5 minutes. <i>Dev.to</i>. <br>
+                <a href="https://dev.to/andreasbergstrom/the-history-of-http-in-under-5-minutes-4b7p" target="_blank">https://dev.to/andreasbergstrom/the-history-of-http-in-under-5-minutes-4b7p</a>
+            </div>
+            
+            <div class="reference-box">
+                Grigorik, I. (n.d.). Brief history of HTTP. <i>High Performance Browser Networking</i>. <br>
+                <a href="https://hpbn.co/brief-history-of-http/" target="_blank">https://hpbn.co/brief-history-of-http/</a>
+            </div>
+            
+            <div class="reference-box">
+                World Wide Web Consortium. (n.d.). Longer biography. <i>W3C</i>. <br>
+                <a href="https://www.w3.org/People/Berners-Lee/Longer.html" target="_blank">https://www.w3.org/People/Berners-Lee/Longer.html</a>
+            </div>
+            
+            <div class="reference-box">
+                Internet Society. (n.d.). TLS basics. <i>Internet Society Deploy360 Programme</i>. <br>
+                <a href="https://www.internetsociety.org/deploy360/tls/basics/" target="_blank">https://www.internetsociety.org/deploy360/tls/basics/</a>
+            </div>
+            
+            <div class="reference-box">
+                GeeksforGeeks. (2020, April 27). W3C full form. <i>GeeksforGeeks</i>. <br>
+                <a href="https://www.geeksforgeeks.org/computer-organization-architecture/w3c-full-form/" target="_blank">https://www.geeksforgeeks.org/computer-organization-architecture/w3c-full-form/</a>
+            </div>
+            
+            <div class="reference-box">
+                GeeksforGeeks. (2025a, July 30). TCP/IP model. <i>GeeksforGeeks</i>. <br>
+                <a href="https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/" target="_blank">https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/</a>
+            </div>
+            
+            <h2>Other Learning Resources</h2>
+            <ul>
+                <li>RFC 1945 - HTTP/1.0 Specification</li>
+                <li>RFC 2616 - HTTP/1.1 Specification</li>
+                <li>RFC 7540 - HTTP/2 Specification</li>
+                <li>RFC 9114 - HTTP/3 Specification</li>
+                <li>MDN Web Docs - HTTP documentation</li>
+            </ul>
+            
+            <h2>Important Organizations</h2>
+            <table>
+                <tr>
+                    <th>Organization</th>
+                    <th>What they do</th>
+                </tr>
+                <tr>
+                    <td>IETF</td>
+                    <td>Internet Engineering Task Force - does HTTP standardization</td>
+                </tr>
+                <tr>
+                    <td>W3C</td>
+                    <td>World Wide Web Consortium - develops web standards</td>
+                </tr>
+                <tr>
+                    <td>CERN</td>
+                    <td>European Particle Physics Lab - where the web was born</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="content-section">
+            <h1>About This Project</h1>
+            
+            <h2>Student Information</h2>
+            <p><strong>Name:</strong> Dawson Chanlyvong</p>
+            <p><strong>Course:</strong> IT 3203 - Web Development</p>
+            <p><strong>Professor:</strong> Denise Tucker</p>
+            <p><strong>School:</strong> Kennesaw State University</p>
+            
+            <h2>About Me</h2>
+            <p>I'm an IT student at Kennesaw State University studying web development and network systems. I'm interested in learning about how the internet works and building websites.</p>
+            
+            <h2>Technical Skills</h2>
+            <ul>
+                <li>HTML5 and CSS3</li>
+                <li>JavaScript basics</li>
+                <li>Understanding of HTTP protocols</li>
+                <li>Git and GitHub</li>
+            </ul>
+            
+            <h2>About This Project</h2>
+            <p>This website is my Milestone #2 project for IT 3203. I researched the history and evolution of HTTP from the 1990s to today. The goal was to create a website using HTML, CSS, and JavaScript to present my research and add an interactive quiz.</p>
+            
+            <h3>Milestone 2 Updates:</h3>
+            <ul>
+                <li>Added interactive quiz with 5 questions</li>
+                <li>Implemented JavaScript for quiz grading and scoring</li>
+                <li>Improved styling and layout</li>
+                <li>Enhanced content organization</li>
+                <li>Added quiz to main navigation menu</li>
+            </ul>
+            
+            <h2>Project Timeline</h2>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Milestone 1 - Basic website</td>
+                    <td>Done ✓</td>
+                </tr>
+                <tr>
+                    <td>Milestone 2 - Quiz & improvements</td>
+                    <td>Done ✓</td>
+                </tr>
+                <tr>
+                    <td>Milestone 3 - Final enhancements</td>
+                    <td>Upcoming</td>
+                </tr>
+            </table>
+            
+            <h2>Future Plans</h2>
+            <p>For Milestone 3, I plan to add:</p>
+            <ul>
+                <li>More interactive features</li>
+                <li>Better design and styling</li>
+                <li>More detailed content</li>
+                <li>Additional visualizations</li>
+            </ul>
+        </div>
+
+        <!-- FOOTER -->
+        <div id="footer">
+            <p><strong>IT 3203 Web Development - Class Project</strong></p>
+            <p>This is a student project for educational purposes</p>
+            <p>Course website: <a href="https://ksuweb.github.io/IT3203/" target="_blank">https://ksuweb.github.io/IT3203/</a></p>
+            <p>© 2024 Dawson Chanlyvong</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            var pages = document.getElementsByClassName('content-section');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Show selected page
+            var page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Prevent default link behavior
+            return false;
+        }
+        
+        // Quiz functionality
+        
+        // Correct answers for the quiz
+        var correctAnswers = {
+            q1: 'GET',  // Fill in the blank (case insensitive)
+            q2: 'b',    // Tim Berners-Lee
+            q3: 'b',    // Head-of-line blocking
+            q4: 'c',    // QUIC
+            q5: ['a', 'b', 'd']  // Binary protocol, HPACK, Server push
+        };
+        
+        // Grade the quiz when user clicks submit
+        function gradeQuiz() {
+            var totalScore = 0;
+            var maxScore = 50;
+            var detailedResults = '';
+            
+            // Question 1: Fill in the blank (10 points)
+            var q1Answer = document.getElementById('q1').value.trim();
+            var q1Correct = false;
+            if (q1Answer.toUpperCase() === correctAnswers.q1.toUpperCase()) {
+                totalScore += 10;
+                q1Correct = true;
+            }
+            detailedResults += '<div class="answer-result">';
+            detailedResults += '<strong>Question 1:</strong> ' + (q1Correct ? '<span class="correct">Correct! (10/10)</span>' : '<span class="incorrect">Incorrect (0/10)</span>');
+            detailedResults += '<br>Your answer: ' + (q1Answer || '(blank)');
+            detailedResults += '<br>Correct answer: GET';
+            detailedResults += '</div>';
+            
+            // Question 2: Multiple choice (10 points)
+            var q2Answer = document.querySelector('input[name="q2"]:checked');
+            var q2Correct = false;
+            if (q2Answer && q2Answer.value === correctAnswers.q2) {
+                totalScore += 10;
+                q2Correct = true;
+            }
+            detailedResults += '<div class="answer-result">';
+            detailedResults += '<strong>Question 2:</strong> ' + (q2Correct ? '<span class="correct">Correct! (10/10)</span>' : '<span class="incorrect">Incorrect (0/10)</span>');
+            detailedResults += '<br>Correct answer: B) Tim Berners-Lee';
+            detailedResults += '</div>';
+            
+            // Question 3: Multiple choice (10 points)
+            var q3Answer = document.querySelector('input[name="q3"]:checked');
+            var q3Correct = false;
+            if (q3Answer && q3Answer.value === correctAnswers.q3) {
+                totalScore += 10;
+                q3Correct = true;
+            }
+            detailedResults += '<div class="answer-result">';
+            detailedResults += '<strong>Question 3:</strong> ' + (q3Correct ? '<span class="correct">Correct! (10/10)</span>' : '<span class="incorrect">Incorrect (0/10)</span>');
+            detailedResults += '<br>Correct answer: B) Head-of-line blocking';
+            detailedResults += '</div>';
+            
+            // Question 4: Multiple choice (10 points)
+            var q4Answer = document.querySelector('input[name="q4"]:checked');
+            var q4Correct = false;
+            if (q4Answer && q4Answer.value === correctAnswers.q4) {
+                totalScore += 10;
+                q4Correct = true;
+            }
+            detailedResults += '<div class="answer-result">';
+            detailedResults += '<strong>Question 4:</strong> ' + (q4Correct ? '<span class="correct">Correct! (10/10)</span>' : '<span class="incorrect">Incorrect (0/10)</span>');
+            detailedResults += '<br>Correct answer: C) QUIC (based on UDP)';
+            detailedResults += '</div>';
+            
+            // Question 5: Multi-selection (10 points)
+            var q5Answers = document.querySelectorAll('input[name="q5"]:checked');
+            var q5Selected = [];
+            for (var i = 0; i < q5Answers.length; i++) {
+                q5Selected.push(q5Answers[i].value);
+            }
+            
+            // Check if selected answers match correct answers
+            var q5Correct = false;
+            if (q5Selected.length === correctAnswers.q5.length) {
+                q5Correct = true;
+                for (var i = 0; i < correctAnswers.q5.length; i++) {
+                    if (q5Selected.indexOf(correctAnswers.q5[i]) === -1) {
+                        q5Correct = false;
+                        break;
+                    }
+                }
+            }
+            
+            if (q5Correct) {
+                totalScore += 10;
+            }
+            detailedResults += '<div class="answer-result">';
+            detailedResults += '<strong>Question 5:</strong> ' + (q5Correct ? '<span class="correct">Correct! (10/10)</span>' : '<span class="incorrect">Incorrect (0/10)</span>');
+            detailedResults += '<br>Correct answers: A) Binary protocol, B) Header compression (HPACK), D) Server push';
+            detailedResults += '</div>';
+            
+            // Calculate pass/fail (passing score is 30 out of 50)
+            var passed = totalScore >= 30;
+            var passFailText = passed ? '<span class="pass">PASSED!</span>' : '<span class="fail">FAILED</span>';
+            
+            // Display results
+            var resultsDiv = document.getElementById('results');
+            document.getElementById('overallResult').innerHTML = '<h3>Result: ' + passFailText + '</h3>';
+            document.getElementById('totalScore').innerHTML = '<h3>Total Score: <span style="color: ' + (passed ? '#008000' : '#cc0000') + ';">' + totalScore + ' / ' + maxScore + '</span></h3>';
+            document.getElementById('detailedResults').innerHTML = '<h3>Question Details:</h3>' + detailedResults;
+            
+            // Show results box
+            resultsDiv.classList.add('show');
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Reset the quiz
+        function resetQuiz() {
+            // Clear form inputs
+            document.getElementById('quizForm').reset();
+            
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+            
+            // Scroll to top of quiz
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
